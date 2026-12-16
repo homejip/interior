@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>견적함</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#F6F4F0;--card:#fff;--ink:#111110;--sub:#55524D;--mute:#8E8A84;--line:#E7E4DF;--point:#8A6A4B;--pick:#F3EEE7;
+  --new:#C2410C;--newbg:#FFF1E8;--call:#1D4ED8;--callbg:#EAF1FF;--sent:#7C5A10;--sentbg:#FFF6DB;--done:#15803D;--donebg:#E8F6EC;--hold:#6B6862;--holdbg:#EEECE8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.6;letter-spacing:-0.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,textarea,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:9px 16px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 0 14px;flex-wrap:wrap}
+header p{font-size:13px;color:var(--mute)}
+header h1{font-size:22px;font-weight:800;letter-spacing:-0.04em}
+.tools{display:flex;gap:8px;align-items:center}
+.find{height:38px;width:220px;border:1px solid var(--line);border-radius:99px;padding:0 14px;background:var(--card);font-size:14px}
+.re{height:38px;font-size:13px;color:var(--sub);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--sub)}
+.tab b{margin-left:4px;font-weight:700}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b-0{color:var(--new);background:var(--newbg)} .b-1{color:var(--call);background:var(--callbg)} .b-2{color:var(--sent);background:var(--sentbg)}
+.b-3{color:var(--done);background:var(--donebg)} .b-4{color:var(--hold);background:var(--holdbg)}
+.empty{text-align:center;color:var(--mute);padding:48px 0}
+/* 자세히 (핸드폰 카드·PC 오른쪽 공통) */
+.det{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.det.is-new{border-color:#F3C7AE}
+.top{display:flex;align-items:center;gap:8px}
+.name{font-size:18px;font-weight:700}
+.time{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.tel-no{margin-top:4px;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+.rows{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+.rows dt{color:var(--mute);white-space:nowrap}
+.rows dd{white-space:pre-wrap}
+.msg{margin-top:12px;font-size:14.5px;background:var(--bg);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.msg small{display:block;color:var(--mute);font-size:12.5px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.act{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;font-weight:700;font-size:15px}
+.act.dark{background:var(--ink);color:#fff}
+.act.line{background:var(--card);border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px;background:var(--bg);border-radius:12px;padding:4px}
+.step{height:36px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mute)}
+.step.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.memo{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;resize:vertical;background:var(--card);min-height:42px}
+.memo::placeholder{color:var(--mute)}
+.mo .det{margin-bottom:12px}
+/* PC: 왼쪽 표, 오른쪽 자세히 */
+.pc{display:none}
+@media (min-width:900px){
+  .wrap{padding:0 28px 60px}
+  .mo{display:none}
+  .pc{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed}
+  th:nth-child(1){width:112px} th:nth-child(2){width:120px} th:nth-child(4){width:104px}
+  th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--line);background:#FBFAF8}
+  td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  tbody tr{cursor:pointer}
+  tbody tr:hover td{background:#FBFAF8}
+  tbody tr.pick td{background:var(--pick)}
+  tbody tr.new td.nm{font-weight:700}
+  td.when{color:var(--mute);white-space:nowrap}
+  td.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  td.sum{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .side{position:sticky;top:16px}
+  .side .det{padding:22px}
+}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>체험 화면이에요 · 들어 있는 문의는 모두 예시예요</div>
+<div class="wrap">
+  <header>
+    <div><p>사장님 전용 화면</p><h1 id="title">견적함</h1></div>
+    <div class="tools">
+      <input class="find" id="find" type="search" placeholder="이름·전화번호 찾기">
+      <button class="re" id="re">새로고침</button>
+    </div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div class="mo" id="mo"><p class="empty">불러오는 중…</p></div>
+  <div class="pc">
+    <div class="list"><table><thead><tr><th>받은 때</th><th>이름</th><th>내용</th><th>상태</th></tr></thead><tbody id="rows"></tbody></table><p class="empty" id="pcEmpty" hidden></p></div>
+    <div class="side" id="side"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// ── 서버 (진짜: 구글 Apps Script / 체험: 예시 문의 + 이 브라우저에만 저장)
+const 진짜 = typeof google !== 'undefined' && google.script && google.script.run;
+const 예시 = () => {
+  const 지금 = Date.now(), 시간 = 3600e3, 하루 = 24 * 시간;
+  const 칸 = (지역, 평수, 공사, 시기, 말) => [['지역·아파트', 지역], ['평수', 평수], ['원하는 공사', 공사], ['희망 시기', 시기], ['하고 싶은 말', 말]].filter(x => x[1]);
+  return [
+    {줄:2, 시간:지금 - 1*시간, 이름:'김○○', 연락처:'010-0000-0000', 항목:칸('분당 ○○아파트','32평','욕실, 주방','1~3개월','입주 전에 욕실 두 곳과 주방만 바꾸고 싶어요. 주말 상담도 되나요?'), 상태:'새 문의', 메모:''},
+    {줄:3, 시간:지금 - 3*시간, 이름:'이○○', 연락처:'010-0000-0000', 항목:칸('수원 영통','24평','전체 리모델링','1개월 안','오래된 빌라라 전체 공사가 필요할 것 같아요.'), 상태:'새 문의', 메모:''},
+    {줄:4, 시간:지금 - 1*하루, 이름:'박○○', 연락처:'010-0000-0000', 항목:칸('용인 수지','41평','부분 시공','3개월 뒤','거실 바닥과 도배만 생각하고 있어요.'), 상태:'연락함', 메모:'목요일 저녁 현장 방문'},
+    {줄:5, 시간:지금 - 4*하루, 이름:'최○○', 연락처:'010-0000-0000', 항목:칸('성남 위례','34평','전체 리모델링','1~3개월',''), 상태:'견적 보냄', 메모:'견적 4,200 보냄 · 답 기다림'},
+    {줄:6, 시간:지금 - 8*하루, 이름:'정○○', 연락처:'010-0000-0000', 항목:칸('분당 정자동','28평','주방','1개월 안','주방 상판과 수납장 교체요.'), 상태:'계약', 메모:'1월 6일 착공'}
+  ];
+};
+const 체험저장 = 'gyeonjeok-demo-2';
+const 서버 = (함수, ...인자) => new Promise((된다, 안된다) => {
+  if (진짜) return google.script.run.withSuccessHandler(된다).withFailureHandler(안된다)[함수](...인자);
+  const 목록 = JSON.parse(localStorage.getItem(체험저장) || 'null') || 예시();
+  const 찾기 = 줄 => 목록.find(x => x.줄 === 줄);
+  if (함수 === '목록') return 된다({상호:'결 인테리어', 단계:['새 문의','연락함','견적 보냄','계약','보류'], 목록});
+  if (함수 === '상태바꾸기') 찾기(인자[0]).상태 = 인자[1];
+  if (함수 === '메모쓰기') 찾기(인자[0]).메모 = 인자[1];
+  localStorage.setItem(체험저장, JSON.stringify(목록)); 된다(true);
+});
+
+// ── 화면
+let 단계 = ['새 문의','연락함','견적 보냄','계약','보류'], 문의 = [], 보기 = 'all', 고른줄 = null, 찾는말 = '';
+const $ = id => document.getElementById(id);
+const 만들기 = (태그, 글, 반) => { const e = document.createElement(태그); if (글 != null) e.textContent = 글; if (반) e.className = 반; return e; };
+const 알림 = 글 => { const t = $('toast'); t.textContent = 글; t.classList.add('on'); clearTimeout(알림.n); 알림.n = setTimeout(() => t.classList.remove('on'), 2000); };
+const 실패 = () => 알림('저장이 안 됐어요. 새로고침 해 주세요');
+const 단번호 = s => Math.max(0, 단계.indexOf(s));
+const 긴가 = ([h, v]) => v.length > 30 || /말|내용|요청|문의/.test(h);
+const 요약 = x => x.항목.filter(p => !긴가(p)).map(p => p[1]).join(' · ') || (x.항목[0] || [,''])[1];
+const 쓰는중 = () => document.activeElement && document.activeElement.tagName === 'TEXTAREA';
+
+function 때(ms, 길게) {
+  if (!ms) return '';
+  const d = new Date(ms), 지금 = new Date();
+  const 같은날 = (a, b) => a.toDateString() === b.toDateString();
+  const 시분 = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  if (같은날(d, 지금)) return '오늘 ' + 시분;
+  const 어제 = new Date(지금); 어제.setDate(지금.getDate() - 1);
+  if (같은날(d, 어제)) return '어제 ' + 시분;
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일' + (길게 ? ' ' + 시분 : '');
+}
+
+function 보이는것() {
+  const 말 = 찾는말.replace(/\s/g, '');
+  return 문의.filter(x => (보기 === 'all' || x.상태 === 보기) &&
+    (!말 || (x.이름 + x.연락처.replace(/\D/g, '') + x.항목.map(p => p[1]).join('')).replace(/\s/g, '').includes(말.replace(/-/g, ''))));
+}
+
+function 바꾸기(x, 상태) {
+  x.상태 = 상태; 그리기();
+  서버('상태바꾸기', x.줄, 상태).then(() => 알림(x.이름 + ' 님 → ' + 상태), 실패);
+}
+
+function 자세히(x) {
+  const c = 만들기('div', null, 'det' + (x.상태 === '새 문의' ? ' is-new' : ''));
+  const top = 만들기('div', null, 'top');
+  top.append(만들기('span', x.이름, 'name'), 만들기('span', x.상태, 'badge b-' + 단번호(x.상태)), 만들기('span', 때(x.시간, true), 'time'));
+  c.append(top);
+  if (x.연락처) c.append(만들기('div', x.연락처, 'tel-no'));
+  const 짧은 = x.항목.filter(p => !긴가(p)), 긴 = x.항목.filter(긴가);
+  if (짧은.length) { const dl = 만들기('dl', null, 'rows'); 짧은.forEach(([h, v]) => dl.append(만들기('dt', h), 만들기('dd', v))); c.append(dl); }
+  긴.forEach(([h, v]) => { const m = 만들기('div', null, 'msg'); m.append(만들기('small', h), document.createTextNode(v)); c.append(m); });
+  const 번호 = x.연락처.replace(/[^0-9+]/g, '');
+  if (번호) {
+    const acts = 만들기('div', null, 'acts');
+    const tel = 만들기('a', '전화하기', 'act dark'); tel.href = 'tel:' + 번호;
+    const 둘째 = matchMedia('(min-width:900px)').matches ? 만들기('button', '번호 복사', 'act line') : 만들기('a', '문자하기', 'act line');
+    if (둘째.tagName === 'A') 둘째.href = 'sms:' + 번호;
+    else 둘째.onclick = () => navigator.clipboard.writeText(x.연락처).then(() => 알림('번호를 복사했어요'), () => 알림(x.연락처));
+    const 연락 = () => { if (!진짜) 알림('실제 화면에서는 여기서 바로 전화·문자가 걸려요'); if (x.상태 === '새 문의') setTimeout(() => 바꾸기(x, '연락함'), 300); };
+    tel.addEventListener('click', e => { if (!진짜) e.preventDefault(); 연락(); });
+    if (둘째.tagName === 'A') 둘째.addEventListener('click', e => { if (!진짜) e.preventDefault(); 연락(); });
+    acts.append(tel, 둘째); c.append(acts);
+  }
+  const steps = 만들기('div', null, 'steps');
+  단계.forEach(s => {
+    const b = 만들기('button', s, 'step' + (x.상태 === s ? ' on' : ''));
+    b.onclick = () => { if (x.상태 !== s) 바꾸기(x, s); };
+    steps.append(b);
+  });
+  c.append(steps);
+  const memo = 만들기('textarea', null, 'memo'); memo.rows = 2; memo.maxLength = 500;
+  memo.placeholder = '메모 (예: 목요일 현장 방문, 견적 얼마 보냄)'; memo.value = x.메모 || '';
+  const 메모저장 = () => {
+    clearTimeout(memo.t);
+    if (memo.value === (x.메모 || '')) return;
+    x.메모 = memo.value;
+    서버('메모쓰기', x.줄, memo.value).then(() => 알림('메모 저장됨'), 실패);
+  };
+  memo.oninput = e => { if (e.isComposing) return; clearTimeout(memo.t); memo.t = setTimeout(메모저장, 1500); };
+  memo.onblur = 메모저장;
+  c.append(memo);
+  return c;
+}
+
+function 탭그리기() {
+  const 탭 = $('tabs'); 탭.replaceChildren();
+  [['all', '전체'], ...단계.map(s => [s, s])].forEach(([k, t]) => {
+    const n = k === 'all' ? 문의.length : 문의.filter(x => x.상태 === k).length;
+    if (k === '보류' && !n && 보기 !== k) return;
+    const b = 만들기('button', t, 'tab' + (보기 === k ? ' on' : ''));
+    b.append(만들기('b', String(n)));
+    b.onclick = () => { 보기 = k; 그리기(); };
+    탭.append(b);
+  });
+}
+
+function 그리기() {
+  탭그리기();
+  const 보일 = 보이는것();
+  const 빈말 = 문의.length ? (찾는말 ? '찾는 문의가 없어요' : '이 칸에는 문의가 없어요') : '아직 들어온 문의가 없어요';
+  // 핸드폰: 카드
+  const mo = $('mo'); mo.replaceChildren();
+  if (!보일.length) mo.append(만들기('p', 빈말, 'empty'));
+  보일.forEach(x => mo.append(자세히(x)));
+  // PC: 표 + 오른쪽
+  if (!보일.some(x => x.줄 === 고른줄)) 고른줄 = 보일.length ? 보일[0].줄 : null;
+  const rows = $('rows'); rows.replaceChildren();
+  보일.forEach(x => {
+    const tr = 만들기('tr', null, (x.줄 === 고른줄 ? 'pick ' : '') + (x.상태 === '새 문의' ? 'new' : ''));
+    const st = 만들기('td', null, 'st'); st.append(만들기('span', x.상태, 'badge b-' + 단번호(x.상태)));
+    tr.append(만들기('td', 때(x.시간), 'when'), 만들기('td', x.이름, 'nm'), 만들기('td', 요약(x), 'sum'), st);
+    tr.onclick = () => { 고른줄 = x.줄; 그리기(); };
+    rows.append(tr);
+  });
+  $('pcEmpty').hidden = !!보일.length; $('pcEmpty').textContent = 빈말;
+  const side = $('side'); side.replaceChildren();
+  const 고른 = 보일.find(x => x.줄 === 고른줄);
+  if (고른) side.append(자세히(고른));
+}
+
+function 불러오기(알리기) {
+  서버('목록').then(d => {
+    if (쓰는중()) return;
+    문의 = d.목록; 단계 = d.단계 || 단계;
+    $('title').textContent = d.상호 + ' 견적함'; document.title = d.상호 + ' 견적함';
+    그리기(); if (알리기) 알림('새로 불러왔어요');
+  }, () => { $('mo').replaceChildren(만들기('p', '불러오지 못했어요. 새로고침 해 주세요', 'empty')); });
+}
+$('demo').hidden = !!진짜;
+$('re').onclick = () => 불러오기(true);
+$('find').oninput = e => { 찾는말 = e.target.value.trim(); 그리기(); };
+matchMedia('(min-width:900px)').addEventListener('change', 그리기);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !쓰는중()) 불러오기(); });
+setInterval(() => { if (!document.hidden && !쓰는중()) 불러오기(); }, 60000);
+불러오기();
+</script>
+</body>
+</html>
