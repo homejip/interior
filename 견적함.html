@@ -32,9 +32,10 @@ header h1{font-size:22px;font-weight:800;letter-spacing:-0.04em}
 .rows dd{white-space:pre-wrap}
 .msg{margin-top:12px;font-size:14.5px;background:var(--bg);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
 .msg small{display:block;color:var(--mute);font-size:12.5px}
-.acts{margin-top:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .act{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;font-weight:700;font-size:15px}
 .act.dark{background:var(--ink);color:#fff}
+.act.line{background:var(--card);border:1px solid var(--line)}
 .mo .det{margin-bottom:12px}
 /* PC: 왼쪽 표, 오른쪽 자세히 */
 .pc{display:none}
@@ -56,6 +57,8 @@ header h1{font-size:22px;font-weight:800;letter-spacing:-0.04em}
   td.sum{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .side{position:sticky;top:16px}
   .side .det{padding:22px}
+  .acts{grid-template-columns:1fr}
+  .act.line{display:none} /* 컴퓨터에서는 문자가 안 보내져서 숨김 */
 }
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -126,8 +129,10 @@ function 자세히(x) {
   if (번호) {
     const acts = 만들기('div', null, 'acts');
     const tel = 만들기('a', '전화하기', 'act dark'); tel.href = 'tel:' + 번호;
+    const sms = 만들기('a', '문자하기', 'act line'); sms.href = 'sms:' + 번호;
     tel.addEventListener('click', e => { if (!진짜) { e.preventDefault(); 알림('실제 화면에서는 여기서 바로 전화가 걸려요'); } });
-    acts.append(tel); c.append(acts);
+    sms.addEventListener('click', e => { if (!진짜) { e.preventDefault(); 알림('실제 화면에서는 여기서 바로 문자 창이 열려요'); } });
+    acts.append(tel, sms); c.append(acts);
   }
   return c;
 }
