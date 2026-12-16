@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>결 인테리어 — 템플릿 시안</title>
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -62,14 +62,13 @@
     <div class="eyebrow">시공 분야</div>
     <h2 class="title">필요한 만큼만, 제대로</h2>
     <div class="svc-list">
-      <div class="row" data-img="img/photo-1723748972084-4124765e0a55.jpg"><i>01</i><h3>전체 리모델링</h3><p>철거부터 설비·목공·마감까지 집 전체를 새로 짭니다.</p><span>→</span></div>
-      <div class="row" data-img="img/photo-1738168346641-6aedb68a6c99.jpg"><i>02</i><h3>주방</h3><p>상하부장, 상판, 조명까지 쓰는 순서에 맞춰 짭니다.</p><span>→</span></div>
-      <div class="row" data-img="img/photo-1749137315710-89dc96d08463.jpg"><i>03</i><h3>욕실</h3><p>방수부터 타일, 수납 벽장까지 오래 가게 시공합니다.</p><span>→</span></div>
-      <div class="row" data-img="img/photo-1762815990312-5d77b1e907f5.jpg"><i>04</i><h3>부분 시공</h3><p>도배·바닥·조명처럼 필요한 곳만 손봅니다.</p><span>→</span></div>
+      <div class="row"><div class="ph"><img src="img/photo-1723748972084-4124765e0a55.jpg" alt="전체 리모델링한 거실" loading="lazy"></div><h3>전체 리모델링</h3><p>철거부터 설비·목공·마감까지 집 전체를 새로 짭니다.</p><span>→</span></div>
+      <div class="row"><div class="ph"><img src="img/photo-1701421047855-d7bafd8d6f69.jpg" alt="새로 짠 주방" loading="lazy"></div><h3>주방</h3><p>상하부장, 상판, 조명까지 쓰는 순서에 맞춰 짭니다.</p><span>→</span></div>
+      <div class="row"><div class="ph"><img src="img/photo-1749137315710-89dc96d08463.jpg" alt="욕실 벽에 파 넣은 타일 선반" loading="lazy"></div><h3>욕실</h3><p>방수부터 타일, 수납 벽장까지 오래 가게 시공합니다.</p><span>→</span></div>
+      <div class="row"><div class="ph"><img src="img/photo-1762815990312-5d77b1e907f5.jpg" alt="원목 살로 마감한 벽" loading="lazy"></div><h3>부분 시공</h3><p>도배·바닥·조명처럼 필요한 곳만 손봅니다.</p><span>→</span></div>
     </div>
   </div>
 </section>
-<div class="float" id="float"><img alt=""></div>
 
 <section class="works" id="works">
   <div class="in">
@@ -174,7 +173,7 @@
   <a class="q-ask" href="contact.html" aria-label="견적 문의"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>견적</a>
 </div>
 
-<script src="cases.js"></script>
+<script src="cases.js?v=2"></script>
 <script src="site.js"></script>
 <script>
 const grid = document.getElementById('grid'), tabs = document.getElementById('tabs');
@@ -209,7 +208,7 @@ function 그리기(목록, 바로보이기) {
       // 공사 전 사진이 있으면 단추로 전·후를 바꿔 본다
       const 전 = 그림(줄.전사진[0], 줄.제목 + ' 공사 전'); 전.className = 'before'; ph.append(전);
       const b = 만들기('button', 'ba', '공사 전 보기'); b.type = 'button';
-      b.addEventListener('click', e => { e.stopPropagation(); const 켬 = ph.classList.toggle('show-before'); b.textContent = 켬 ? '공사 후 보기' : '공사 전 보기'; });
+      b.addEventListener('click', e => { e.stopPropagation(); 띠.scrollTo({left: 0}); const 켬 = ph.classList.toggle('show-before'); b.textContent = 켬 ? '공사 후 보기' : '공사 전 보기'; });
       ph.append(b);
     }
     if (줄.예시) { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = '예시'; ph.append(tag); }
@@ -317,18 +316,10 @@ const 한칸 = () => 띠.querySelector('figure').offsetWidth + 18;
 const 끝재기 = () => { 앞.disabled = 띠.scrollLeft < 4; 뒤.disabled = 띠.scrollLeft + 띠.clientWidth > 띠.scrollWidth - 4; };
 띠.addEventListener('scroll', 끝재기); addEventListener('resize', 끝재기); 끝재기();
 
-const fl = document.getElementById('float'), flImg = fl.querySelector('img');
-document.querySelectorAll('.row').forEach(r => {
-  const 옮기기 = e => { fl.style.left = Math.min(e.clientX + 190, innerWidth - 150) + 'px'; fl.style.top = e.clientY + 'px'; };
-  r.addEventListener('mouseenter', e => { flImg.src = r.dataset.img; 옮기기(e); fl.classList.add('on'); });
-  r.addEventListener('mouseleave', () => fl.classList.remove('on'));
-  r.addEventListener('mousemove', 옮기기);
-});
 // 시공 분야 줄을 누르면 시공 사례로 내려가 그 분야만 보여 준다(없는 분야면 전체)
 document.querySelectorAll('.row').forEach(r => {
   r.setAttribute('role', 'link'); r.tabIndex = 0;
   const 가기 = () => {
-    fl.classList.remove('on');
     const 이름 = r.querySelector('h3').textContent.trim();
     const 단추들 = [...tabs.querySelectorAll('button')];
     (단추들.find(x => x.textContent === 이름) || 단추들[0])?.click();
