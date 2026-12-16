@@ -399,3 +399,22 @@ legend small{font-weight:400;color:var(--mute);margin-left:6px;font-size:13px}
   .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 22%,rgba(6,20,24,.18) 40%,rgba(6,20,24,.74) 60%,rgba(6,20,24,.92) 100%)}
   .hero-sub{opacity:1}
 }
+
+/* ── 사장님이 고친 내용 (fix.js) ── */
+.fix-off{display:none!important}
+.fix-wait body{opacity:0}
+.hero h1 .l2{font-weight:inherit}
+.strip figcaption .nm{font-weight:inherit}
+.off-works .row{cursor:default}
+.off-works .row>span{display:none}
+/* 분야를 빼면 남은 것끼리 자리를 나눈다 */
+@media (min-width:1101px){ .svc-list:has(>.fix-off){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr} .svc-list:has(>.fix-off) .ph{aspect-ratio:auto;height:400px} }
+.fix-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;white-space:nowrap;z-index:45;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;font-size:13.5px;padding:9px 10px 9px 16px;border-radius:99px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.fix-bar button{font-weight:700;background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px}
+@media (max-width:900px){ .fix-bar{left:12px;right:12px;transform:none;bottom:76px;justify-content:space-between} }
+/* 고치기 화면 안 미리보기: 누를 수 있는 곳에 테두리 */
+.fix-edit .reveal{opacity:1;transform:none;transition:none}
+.fix-edit :is(h1 .l1,h1 .l2,.hero-sub,h2,h3,.lead,.row p,.step p,.row .ph,.strip figure,.cta p,footer p,.quick a){cursor:pointer}
+.fix-edit :is(h1 .l1,h1 .l2,.hero-sub,h2,.lead,.row h3,.row p,.step h3,.step p,.strip figcaption>*,.cta p,[data-set]):hover{outline:2px dashed #E08A2E;outline-offset:4px}
+.fix-edit .fix-now{outline:3px solid #E08A2E!important;outline-offset:4px}
+.fix-edit .hero.fix-now,.fix-edit .cta .fix-now,.fix-edit .ph .fix-now{outline-offset:-4px}

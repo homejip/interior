@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>결 인테리어 — 템플릿 시안</title>
 
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -26,11 +26,11 @@
 </header>
 
 <section class="hero">
-  <div class="slide on"><img src="img/photo-1604578762246-41134e37f9cc.jpg" alt="정원이 보이는 다이닝 공간"></div>
-  <div class="slide"><img src="img/photo-1723748972084-4124765e0a55.jpg" alt="큰 창이 있는 거실"></div>
-  <div class="slide"><img src="img/photo-1701421047855-d7bafd8d6f69.jpg" alt="나무 무늬 벽의 주방"></div>
+  <div class="slide on" data-cap="다이닝"><img src="img/photo-1604578762246-41134e37f9cc.jpg" alt="정원이 보이는 다이닝 공간"></div>
+  <div class="slide" data-cap="거실"><img src="img/photo-1723748972084-4124765e0a55.jpg" alt="큰 창이 있는 거실"></div>
+  <div class="slide" data-cap="주방"><img src="img/photo-1701421047855-d7bafd8d6f69.jpg" alt="나무 무늬 벽의 주방"></div>
   <div class="in">
-    <h1><span>매일 머무는 곳을</span><br>오래 좋은 집으로</h1>
+    <h1><span class="l1">매일 머무는 곳을</span><br><b class="l2">오래 좋은 집으로</b></h1>
     <p class="hero-sub">아파트·주택 전체 리모델링과 부분 시공, 상담부터 마감까지 한 팀이 끝까지 맡습니다.</p>
     <div class="hero-btns">
       <a class="hb w" href="contact.html">무료 견적 받기 →</a>
@@ -38,7 +38,7 @@
     </div>
     <ul class="trust" id="trust"></ul>
   </div>
-  <div class="count"><span id="no">01</span><i id="bar" class="run"></i><span>03</span><em id="cap">예시 사진 · 다이닝</em></div>
+  <div class="count"><span id="no">01</span><i id="bar" class="run"></i><span id="all">03</span><em id="cap">예시 사진 · 다이닝</em></div>
 </section>
 
 <section class="about" id="about">
@@ -100,11 +100,11 @@
     </div>
   </div>
   <div class="strip">
-    <figure><div class="ph"><img src="img/photo-1724920190056-8746b87686b3.jpg" alt="원목 살 가림막" loading="lazy"></div><figcaption>원목 살 가림막<span>목공</span></figcaption></figure>
-    <figure><div class="ph"><img src="img/photo-1724920179632-15421be00ab8.jpg" alt="원목 선반 모서리" loading="lazy"></div><figcaption>선반 모서리<span>목공</span></figcaption></figure>
-    <figure><div class="ph"><img src="img/photo-1630835016348-ba2854bbf78b.jpg" alt="원목 협탁" loading="lazy"></div><figcaption>맞춤 협탁<span>가구</span></figcaption></figure>
-    <figure><div class="ph"><img src="img/photo-1589271243958-d61e12b61b97.jpg" alt="침실 벽 선반" loading="lazy"></div><figcaption>침대 옆 선반<span>목공</span></figcaption></figure>
-    <figure><div class="ph"><img src="img/photo-1645683275207-0739d293060c.jpg" alt="흙빛 미장 벽" loading="lazy"></div><figcaption>미장 벽<span>도장</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/photo-1724920190056-8746b87686b3.jpg" alt="원목 살 가림막" loading="lazy"></div><figcaption><b class="nm">원목 살 가림막</b><span class="kd">목공</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/photo-1724920179632-15421be00ab8.jpg" alt="원목 선반 모서리" loading="lazy"></div><figcaption><b class="nm">선반 모서리</b><span class="kd">목공</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/photo-1630835016348-ba2854bbf78b.jpg" alt="원목 협탁" loading="lazy"></div><figcaption><b class="nm">맞춤 협탁</b><span class="kd">가구</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/photo-1589271243958-d61e12b61b97.jpg" alt="침실 벽 선반" loading="lazy"></div><figcaption><b class="nm">침대 옆 선반</b><span class="kd">목공</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/photo-1645683275207-0739d293060c.jpg" alt="흙빛 미장 벽" loading="lazy"></div><figcaption><b class="nm">미장 벽</b><span class="kd">도장</span></figcaption></figure>
   </div>
 </section>
 
@@ -174,7 +174,9 @@
 </div>
 
 <script src="cases.js?v=2"></script>
-<script src="site.js"></script>
+<script src="site.js?v=4"></script>
+<script src="fields.js?v=4"></script>
+<script src="fix.js?v=4"></script>
 <script>
 const grid = document.getElementById('grid'), tabs = document.getElementById('tabs');
 
@@ -299,27 +301,39 @@ new IntersectionObserver(([e]) => hd.classList.toggle('solid', !e.isIntersecting
 document.querySelector('.menu-btn').addEventListener('click', () => hd.classList.toggle('open'));
 document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => hd.classList.remove('open')));
 
-const slides = [...document.querySelectorAll('.slide')], caps = ['다이닝', '거실', '주방'];
-let cur = 0;
-setInterval(() => {
-  slides[cur].classList.remove('on'); cur = (cur + 1) % slides.length; slides[cur].classList.add('on');
-  document.getElementById('no').textContent = String(cur + 1).padStart(2, '0');
-  document.getElementById('cap').textContent = (설정.시안 ? '예시 사진 · ' : '') + caps[cur];
-  const bar = document.getElementById('bar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
-}, 6000);
+// 첫 화면 사진 넘기기: 사장님이 숨긴 사진은 건너뛰고, 한 장뿐이면 넘기지 않는다
+const slides = [...document.querySelectorAll('.slide')];
+let 지금장 = slides[0], 넘김;
+function 사진넘기기(갈장) {
+  const 쓸 = slides.filter(s => !s.classList.contains('fix-off'));
+  지금장 = 쓸.includes(갈장) ? 갈장 : 쓸[0];
+  slides.forEach(s => s.classList.toggle('on', s === 지금장));
+  const 두자리 = n => String(n).padStart(2, '0');
+  document.getElementById('no').textContent = 두자리(쓸.indexOf(지금장) + 1); document.getElementById('all').textContent = 두자리(쓸.length);
+  const 예시사진 = 설정.시안 && !지금장.querySelector('[data-mine]');
+  document.getElementById('cap').textContent = [예시사진 ? '예시 사진' : '', 지금장.dataset.cap].filter(Boolean).join(' · ');
+  const bar = document.getElementById('bar'); bar.classList.remove('run');
+  clearTimeout(넘김); if (쓸.length < 2) return;
+  void bar.offsetWidth; bar.classList.add('run');
+  넘김 = setTimeout(() => 사진넘기기(쓸[(쓸.indexOf(지금장) + 1) % 쓸.length]), 6000);
+}
+사진넘기기(지금장);
+addEventListener('고침', () => 사진넘기기(지금장));
+addEventListener('사진보기', e => { 사진넘기기(e.detail); clearTimeout(넘김); });   // 고치는 동안에는 그 사진에 멈춘다
 
 // 마감 디테일 띠: 화살표로 한 장씩 넘기고, 끝에 닿으면 그쪽 화살표를 흐리게
 const 띠 = document.querySelector('.strip'), 앞 = document.querySelector('.arrows .prev'), 뒤 = document.querySelector('.arrows .next');
-const 한칸 = () => 띠.querySelector('figure').offsetWidth + 18;
+const 한칸 = () => (띠.querySelector('figure:not(.fix-off)')?.offsetWidth || 300) + 18;
 앞.addEventListener('click', () => 띠.scrollBy({left: -한칸(), behavior: 'smooth'}));
 뒤.addEventListener('click', () => 띠.scrollBy({left: 한칸(), behavior: 'smooth'}));
 const 끝재기 = () => { 앞.disabled = 띠.scrollLeft < 4; 뒤.disabled = 띠.scrollLeft + 띠.clientWidth > 띠.scrollWidth - 4; };
-띠.addEventListener('scroll', 끝재기); addEventListener('resize', 끝재기); 끝재기();
+띠.addEventListener('scroll', 끝재기); addEventListener('resize', 끝재기); addEventListener('고침', 끝재기); 끝재기();
 
 // 시공 분야 줄을 누르면 시공 사례로 내려가 그 분야만 보여 준다(없는 분야면 전체)
 document.querySelectorAll('.row').forEach(r => {
   r.setAttribute('role', 'link'); r.tabIndex = 0;
   const 가기 = () => {
+    if (document.getElementById('works').classList.contains('fix-off')) return;
     const 이름 = r.querySelector('h3').textContent.trim();
     const 단추들 = [...tabs.querySelectorAll('button')];
     (단추들.find(x => x.textContent === 이름) || 단추들[0])?.click();
