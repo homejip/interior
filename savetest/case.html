@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시공 사례 — 결 인테리어</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+<header id="top" class="solid">
+  <div class="in">
+    <a class="logo" href="index.html">결<span>인테리어</span></a>
+    <nav>
+      <a href="index.html#about">회사 소개</a>
+      <a href="index.html#service">시공 분야</a>
+      <a href="index.html#works">시공 사례</a>
+      <a href="index.html#reviews">고객 후기</a>
+      <a href="index.html#steps">공사 순서</a>
+    </nav>
+    <a class="head-btn" href="contact.html">상담 신청</a>
+    <button class="menu-btn" type="button">메뉴</button>
+  </div>
+</header>
+
+<main id="cs"></main>
+
+<footer>
+  <div class="in">
+    <div class="foot-top">
+      <div><p class="logo">결<span>인테리어</span></p></div>
+      <div><h4>연락</h4><p>전화 000-0000-0000<br>카카오톡 채널 @결인테리어</p></div>
+      <div><h4>찾아오시는 길</h4><p>사장님 주소가 들어갑니다</p></div>
+      <div><h4>상담 시간</h4><p>평일 9시 – 18시<br>토요일 예약 상담</p></div>
+    </div>
+    <div class="foot-bot">
+      <span class="sian">템플릿 시안 — 상호·주소·사업자 정보는 실제 홈페이지에서 사장님 정보로 바뀝니다</span>
+      <span class="biz"><span data-set="상호"></span> · 대표 <span data-set="대표" data-hide=".biz">[대표]</span> · 사업자등록번호 <span data-set="사업자번호" data-hide=".biz">[000-00-00000]</span></span>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+
+<div class="quick">
+  <a class="q-kakao" data-go="카톡" href="#" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡</a>
+  <a class="q-tel" data-go="전화" href="#" aria-label="전화 걸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>전화</a>
+  <a class="q-ask" href="contact.html" aria-label="견적 문의"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>견적</a>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-label="사진 크게 보기">
+  <img alt="">
+  <button class="x" type="button">닫기 ✕</button>
+  <button class="prev" type="button" aria-label="앞 사진">‹</button>
+  <button class="next" type="button" aria-label="다음 사진">›</button>
+  <div class="n"></div>
+</div>
+
+<script src="cases.js?v=2"></script>
+<script src="site.js?v=4"></script>
+<script src="fields.js?v=4"></script>
+<script src="fix.js?v=4"></script>
+<script>
+const 찾는번호 = new URLSearchParams(location.search).get('id') || '';
+const cs = document.getElementById('cs');
+let 그렸음 = false;
+
+function 상세그리기(목록, 다읽음) {
+  const 줄 = 목록.find(x => x.번호 === 찾는번호);
+  if (!줄) {
+    // 시트 사례는 시트를 읽은 뒤에야 찾을 수 있다
+    if (!그렸음) 없음(찾는번호.startsWith('s') && !다읽음 ? '사례를 불러오는 중입니다' : '찾는 사례가 없습니다');
+    return;
+  }
+  const 처음 = !그렸음; 그렸음 = true; cs.textContent = '';
+  document.title = 줄.제목 + ' — 결 인테리어';
+
+  const 머리 = 만들기('section', 'cs-head'), 안 = 만들기('div', 'in'); 머리.append(안);
+  const 길 = 만들기('p', 'crumb'), 홈 = 만들기('a', '', '시공 사례'); 홈.href = 'index.html#works'; 길.append(홈, ' / ' + (줄.분류 || '사례'));
+  const 칩 = 만들기('div', 'chips'); for (const t of [줄.평수, 줄.분류]) if (t) 칩.append(만들기('span', '', t));
+  안.append(길, 만들기('h1', '', 줄.제목), 칩);
+  if (줄.예시) 안.append(만들기('span', 'cs-ex', '시안용 예시 사례 — 실제 홈페이지에는 사장님 사례가 들어갑니다'));
+
+  const 전부 = [...줄.사진.map(s => [s, '공사 후']), ...줄.전사진.map(s => [s, '공사 전'])];
+  if (줄.사진[0]) { const h = 만들기('div', 'cs-hero'); h.append(그림(줄.사진[0], 줄.제목, true)); h.addEventListener('click', () => 크게(0)); h.style.cursor = 'zoom-in'; 안.append(h); }
+
+  const 몸 = 만들기('div', 'cs-body');
+  const 표 = 만들기('dl', 'info');
+  for (const [이름, t] of [['평수', 줄.평수], ['공사', 줄.분류], ['공사 기간', 줄.기간], ['비용', 줄.비용], ['공사 내용', 줄.공사]]) if (t) {
+    const d = 만들기('div'); d.append(만들기('dt', '', 이름), 만들기('dd', '', t)); 표.append(d);
+  }
+  const 말 = 만들기('div', 'talk');
+  if (줄.고민) 말.append(만들기('h2', '', '이런 점이 불편했어요'), 만들기('p', '', 줄.고민));
+  if (줄.해결) 말.append(만들기('h2', '', '이렇게 바꿨어요'), 만들기('p', '', 줄.해결));
+  const 상담 = 만들기('a', 'ask', '이 집처럼 상담받기 →'); 상담.href = 'contact.html?from=' + encodeURIComponent(줄.제목); 말.append(상담);
+  몸.append(표, 말); 안.append(몸);
+  cs.append(머리);
+
+  // 나머지 사진, 공사 전 사진
+  const 사진칸 = (제목, 주소들, 시작) => {
+    if (!주소들.length) return;
+    const s = 만들기('section', 'pics in'); s.append(만들기('h2', '', 제목));
+    const l = 만들기('div', 'list');
+    주소들.forEach((주소, i) => { const d = 만들기('div'); d.append(그림(주소, 줄.제목 + ' ' + 제목)); d.addEventListener('click', () => 크게(시작 + i)); l.append(d); });
+    s.append(l); cs.append(s);
+  };
+  사진칸('사진 더 보기', 줄.사진.slice(1), 1);
+  사진칸('공사 전', 줄.전사진, 줄.사진.length);
+  if (줄.예시 && 전부.length) { const n = 만들기('p', 'cs-note in', '예시 사진입니다. 실제 홈페이지에는 그 집의 시공 사진이 들어갑니다.'); cs.append(n); }
+
+  // 다른 사례: 같은 분류를 먼저, 세 개
+  const 남 = 목록.filter(x => x !== 줄).sort((a, b) => (b.분류 === 줄.분류) - (a.분류 === 줄.분류)).slice(0, 3);
+  if (남.length) {
+    const o = 만들기('section', 'others'), oi = 만들기('div', 'in');
+    oi.append(만들기('div', 'eyebrow', '다른 사례'), 만들기('h2', 'title', '함께 볼 만한 집'));
+    const g = 만들기('div', 'grid');
+    for (const x of 남) {
+      const c = 만들기('a', 'card'); c.href = 'case.html?id=' + encodeURIComponent(x.번호);
+      const ph = 만들기('div', 'ph'); if (x.사진[0]) ph.append(그림(x.사진[0], x.제목)); if (x.예시) ph.append(만들기('span', 'tag', '예시'));
+      const ch = 만들기('div', 'chips'); for (const t of [x.평수, x.분류]) if (t) ch.append(만들기('span', '', t));
+      c.append(ph, ch, 만들기('h3', '', x.제목)); g.append(c);
+    }
+    oi.append(g); o.append(oi); cs.append(o);
+  }
+
+  // 크게 보기
+  크게 = i => { 지금 = (i + 전부.length) % 전부.length; zImg.src = 전부[지금][0]; zImg.alt = 줄.제목 + ' ' + 전부[지금][1]; zN.textContent = 전부[지금][1] + ' · ' + (지금 + 1) + ' / ' + 전부.length; zoom.classList.add('on'); };
+  if (처음) scrollTo(0, 0);
+}
+
+function 없음(글) {
+  cs.textContent = '';
+  const s = 만들기('section', 'none in'); s.append(만들기('h1', 'title', 글));
+  if (글.startsWith('찾는')) { s.append(만들기('p', '', '지워졌거나 주소가 바뀐 사례입니다.')); const a = 만들기('a', 'ask', '시공 사례 전체 보기 →'); a.href = 'index.html#works'; s.append(a); }
+  cs.append(s);
+}
+
+const zoom = document.getElementById('zoom'), zImg = zoom.querySelector('img'), zN = zoom.querySelector('.n');
+let 지금 = 0, 크게 = () => {};
+zoom.querySelector('.x').addEventListener('click', () => zoom.classList.remove('on'));
+zoom.querySelector('.prev').addEventListener('click', () => 크게(지금 - 1));
+zoom.querySelector('.next').addEventListener('click', () => 크게(지금 + 1));
+zoom.addEventListener('click', e => { if (e.target === zoom) zoom.classList.remove('on'); });
+addEventListener('keydown', e => { if (!zoom.classList.contains('on')) return; if (e.key === 'Escape') zoom.classList.remove('on'); if (e.key === 'ArrowLeft') 크게(지금 - 1); if (e.key === 'ArrowRight') 크게(지금 + 1); });
+
+// 시트를 못 읽거나 늦으면 8초 뒤 "없음"으로
+사례불러오기((목록, 시트) => 상세그리기(목록, 시트));
+setTimeout(() => { if (!그렸음) 없음('찾는 사례가 없습니다'); }, 8000);
+
+const hd = document.getElementById('top');
+document.querySelector('.menu-btn').addEventListener('click', () => hd.classList.toggle('open'));
+</script>
+</body>
+</html>

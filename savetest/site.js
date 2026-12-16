@@ -1,0 +1,99 @@
+// 가게 정보: 주문마다 프로그램이 이 칸들만 바꿔 넣는다. 비어 있으면 시안으로 보고 안내만 띄운다.
+const 설정 = {
+  상호: '결 인테리어',
+  전화: '',            // 예: '010-1234-5678'
+  카톡: '',            // 카카오톡 채널 채팅 주소. 예: 'http://pf.kakao.com/_abcd/chat'
+  대표: '',            // 개인정보 보호책임자 이름
+  주소: '',
+  사업자번호: '',
+  시행일: '2026년 12월 16일',
+  // 믿을 거리: 사장님이 준 진짜 값만 넣는다. 빈 칸은 실제 홈페이지에서 아예 안 보인다
+  등록: '',            // 예: '실내건축공사업'
+  지역: '',            // 예: '서울·경기'
+  경력: '',            // 시공 경력 햇수. 예: '12'
+  누적: '',            // 누적 시공 건수. 예: '340'
+  AS: '',              // 무상 A/S 햇수. 예: '2'
+  카톡아이디: '',      // 아래쪽에 보일 채널 이름. 예: '@결인테리어'
+  상담시간: '평일 9시 – 18시 · 토요일 예약 상담',
+  후기시트주소: '',    // 후기 설문 응답 시트의 CSV 주소. 비면 후기 칸은 시안 예시만
+  고침시트: '17F89oGpIqdt8qiPJxoyCf_d1awz6fI-YpPzHZt2fG0I',        // 사장님이 고친 내용이 담긴 '홈페이지 내용' 시트 아이디(견적함의 처음설정이 만듦)
+  시안: true,          // 실제 홈페이지는 false: 예시 사례·후기와 안내 글이 모두 숨는다
+  // 문의 설문지(응답은 사장님만 보는 비공개 시트로 감)
+  문의주소: 'https://docs.google.com/forms/d/e/1FAIpQLSctYIpBGI5kf5Zvs1ht-JTirmfKJcQkHqs6fZQgxNWnpULXZQ/formResponse',
+  문의칸: {이름:'entry.153067804', 연락처:'entry.1494595858', 지역:'entry.505026068', 평수:'entry.1393167130',
+          공사:'entry.1314344514', 시기:'entry.931508114', 말:'entry.1674167249', 동의:'entry.1960780996'},
+};
+
+// 아래 작은 알림
+function 알림(글) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+  t.textContent = 글; t.classList.add('on'); clearTimeout(t._타이머); t._타이머 = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+// 실제 홈페이지면 예시 안내 글을 숨긴다
+if (!설정.시안) document.documentElement.classList.add('real');
+
+// 로고: 상호 첫 낱말은 굵게, 나머지는 가늘게
+document.querySelectorAll('.logo').forEach(l => {
+  const [앞, ...뒤] = 설정.상호.split(' '); l.textContent = 앞;
+  if (뒤.length) { const s = document.createElement('span'); s.textContent = 뒤.join(' '); l.append(s); }
+});
+
+// 설정 값을 화면에 채운다. 사장님이 고친 값이 오면(fix.js) 다시 부른다.
+function 정보채우기() {
+  // 카톡·전화 단추: 값이 있으면 바로 연결, 없으면 시안은 안내를 띄우고 실제 홈페이지는 숨긴다
+  document.querySelectorAll('[data-go]').forEach(a => {
+    const 종류 = a.dataset.go;
+    const 주소 = 종류 === '전화' ? (설정.전화 && 'tel:' + 설정.전화.replace(/[^\d+]/g, '')) : (/^https?:\/\//.test(설정.카톡) && 설정.카톡);
+    a.onclick = null; a.removeAttribute('target'); a.href = 주소 || '#'; a.hidden = !주소 && !설정.시안;
+    if (주소) { if (종류 === '카톡') { a.target = '_blank'; a.rel = 'noopener'; } }
+    else a.onclick = e => { e.preventDefault(); 알림('시안이라 비어 있어요. 실제 홈페이지에서는 사장님 ' + (종류 === '전화' ? '전화번호' : '카카오톡 채널') + '로 바로 이어집니다.'); };
+  });
+
+  // [data-set] 자리: 값이 있으면 넣고, 실제 홈페이지인데 비었으면 그 줄을 숨긴다
+  document.querySelectorAll('[data-set]').forEach(el => {
+    if (el._처음 == null) el._처음 = el.textContent;
+    const v = 설정[el.dataset.set];
+    el.textContent = v || el._처음;
+    const 줄 = el.dataset.hide && el.closest(el.dataset.hide);
+    if (줄 && !설정.시안) 줄.hidden = [줄, ...줄.querySelectorAll('[data-set]')].some(x => x.dataset.set && x.closest(x.dataset.hide || '_') === 줄 && !설정[x.dataset.set]);
+  });
+
+  // 첫 화면 믿을 거리 한 줄
+  const 믿을 = document.getElementById('trust');
+  if (믿을) {
+    믿을.textContent = '';
+    [
+      [설정.등록, v => v + ' 등록', '[등록 업종] 등록'],
+      [설정.지역, v => v + ' 시공', '[지역] 시공'],
+      [설정.경력, v => '경력 ' + v + '년', '경력 [00]년'],
+      [설정.AS, v => '무상 A/S ' + v + '년', '무상 A/S [0]년'],
+    ].forEach(([v, 글, 자리]) => {
+      if (!v && !설정.시안) return;
+      const li = document.createElement('li'); li.textContent = v ? 글(v) : 자리; if (!v) li.className = 'slot'; 믿을.append(li);
+    });
+    믿을.hidden = !믿을.children.length;
+  }
+
+  // 오시는 길 지도: 주소가 있으면 구글 지도(열쇠 필요 없음)와 네이버·카카오 지도 단추
+  const 칸 = document.getElementById('mapbox'), 주소 = 설정.주소 || '';
+  if (칸 && 칸._주소 !== 주소) {
+    if (칸._주소 == null) 칸._처음 = [...칸.childNodes];
+    칸._주소 = 주소;
+    칸.closest('section').hidden = !주소 && !설정.시안;
+    const 단추 = document.getElementById('mapbtns'); if (단추) 단추.textContent = '';
+    칸.replaceChildren(...(주소 ? [] : 칸._처음));
+    if (주소) {
+      const q = encodeURIComponent(주소);
+      const f = document.createElement('iframe');
+      f.title = 설정.상호 + ' 위치 지도'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed';
+      칸.append(f);
+      if (단추) [['네이버 지도', 'https://map.naver.com/p/search/' + q], ['카카오맵', 'https://map.kakao.com/link/search/' + q]].forEach(([이름, 길]) => {
+        const a = document.createElement('a'); a.textContent = 이름 + ' →'; a.href = 길; a.target = '_blank'; a.rel = 'noopener'; 단추.append(a);
+      });
+    }
+  }
+}
+정보채우기();
