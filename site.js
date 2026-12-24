@@ -100,3 +100,25 @@ function 정보채우기() {
   }
 }
 정보채우기();
+
+// 12-25 첫 화면 사진 위에 짧은 영상을 겹친다. 사진이 원래 것일 때만. 사장님이 사진을 바꾸면 영상은 빠진다
+(() => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData) return;
+  const 세로 = matchMedia('(orientation:portrait)').matches ? 'p' : '';
+  const 짝 = {'img/photo-1604578762246-41134e37f9cc.jpg': 'img/v_dining', 'img/photo-1723748972084-4124765e0a55.jpg': 'img/v_living'};
+  document.querySelectorAll('.hero .slide img').forEach(그림 => {
+    const 처음 = 그림.getAttribute('src'), 길 = 짝[처음];
+    if (!길) return;
+    const 장 = 그림.closest('.slide');
+    const v = document.createElement('video');
+    v.className = 'vid'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.src = 길 + 세로 + '.mp4';
+    v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('playing', () => v.classList.add('on'));
+    v.addEventListener('error', () => v.remove());
+    그림.after(v);
+    const 맞춤 = () => { if (!v.isConnected) return; if (장.classList.contains('on')) v.play().catch(() => {}); else v.pause(); };
+    new MutationObserver(맞춤).observe(장, {attributes: true, attributeFilter: ['class']});
+    맞춤();
+    new MutationObserver(() => { if (그림.getAttribute('src') !== 처음) v.remove(); }).observe(그림, {attributes: true, attributeFilter: ['src']});
+  });
+})();
